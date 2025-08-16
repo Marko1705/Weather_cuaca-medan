@@ -1,0 +1,226 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  display: flex; /* untuk membuat komponen nya menjadi flexsibel*/
+  justify-content: center; /*untuk membuat ketengah tapi posisi nya masih berada diatas */
+  align-items: center; /* jika ingin posisi berada pas di tengah maka di ditambahkan align-item center */
+}
+
+body[data-mode="day"] {
+  background-color: burlywood;
+}
+
+body[data-mode="night"] {
+  background-color: #0d1b2a;
+}
+
+#clock {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(
+    -50%,
+    -50%
+  ); /* untuk menempatkan elemen di tengah layar*/
+  font-size: 40px;
+  color: #ffffff;
+  font-weight: bold;
+  z-index: 10;
+  padding: 10px 20px; /* panjangnya 10 lebar nya 20 */
+  background-color: #0d1b2a;
+  border-radius: 15px; /* membuat bentuk sudut border bulat*/
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+  animation: pulse 2s infinite;
+  font-family: "Courier New", monospace;
+  margin-top: -10px;
+}
+
+@keyframes pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.weather-card {
+  position: relative;
+  z-index: 1;
+  border: 10px solid rgba(255, 255, 255, 0.5);
+  border-radius: 20px;
+  padding: 20px;
+  width: 400px;
+  height: 600px;
+  text-align: center;
+  color: #fff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* background overlay effect */
+.weather-card::before {
+  content: ""; /* digunakan untuk menseet jika kosong atau kaya seperti menambah animasi*/
+  position: absolute; /* untuk posisi acak */
+  inset: 0;
+  padding: 10x;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #00cfff, #ffe15d);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); /* untuk menghilangkan tumpukan tumpukan*/
+  -webkit-mask-composite: xor; /* yang akan menggabungkan dari lapisan*/
+  mask-composite: exclude;
+  z-index: -1;
+  pointer-events: none;
+}
+/* background image */
+.weather-card[data-mode="day"] {
+  background: url(/assets/day-mountain.png) no-repeat center bottom;
+  background-size: cover;
+  background-color: #ffe15d;
+}
+.weather-card[data-mode="night"] {
+  background: url(/assets/night-mountain.png) no-repeat center bottom;
+  background-size: cover;
+  background-color: #0d1b2a;
+}
+.weather-card[data-mode="day"]::before {
+  background: linear-gradient(135deg, #00cfff, #ffe15d);
+}
+.weather-card[data-mode="night"]::before {
+  background: linear-gradient(135deg, #00cfff, #003466);
+}
+
+/* weather-top */
+.weather-top {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.weather-top .city {
+  font-size: 38px;
+  font-weight: 400;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
+}
+.weather-top .date {
+  font-size: 16px;
+  font-weight: 400;
+  margin: 7px 0;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
+}
+
+.weather-top .details-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 80px;
+  font-size: 14px;
+  font-weight: 400;
+  margin-top: 6px;
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.6);
+}
+
+/* weather-center */
+.weather-center {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 120px;
+}
+
+.weather-center .weather-icon {
+  font-size: 52px;
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.6);
+  margin-top: 135px;
+}
+
+.temperature {
+  font-size: 36px;
+  color: white;
+  margin-top: 140px;
+}
+
+/* Sun And Moon */
+
+.sun,
+.moon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  position: absolute; /* agar bisa membuat atau mengarahkan posisi object */
+  top: 130px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 30px #ffd700;
+  animation: pulse 3s ease-in-out infinite;
+  z-index: 0;
+  display: none;
+  transition: opacity 0.5s ease;
+}
+
+.sun {
+  background: #fff8b0;
+  box-shadow: 0 0 30px #ffd700;
+}
+
+.moon {
+  background: #fff;
+  box-shadow: 0 0 30px #fff; /* 30px berarti untuk blur nya */
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 30px currentColor;
+  }
+  50% {
+    box-shadow: 0 0 40px currentColor;
+  }
+}
+
+/* forecasr */
+#forecast {
+  margin-top: auto;
+  width: 100%;
+}
+
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 20px;
+  width: 100%;
+}
+
+.forecast-item {
+  background: rgba(78, 77, 77, 0.25);
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 14px;
+  text-align: center;
+  color: #fff;
+  backdrop-filter: blur(3px); /*membuat untuk blur*/
+}
+
+.forecast-icon .weather-icon {
+  font-size: 38px;
+  margin: 4px 0;
+}
+
+.weather-day {
+  font-size: 16px;
+}
+
+.temperature-card {
+  font-size: 22px;
+  color: #fff;
+}
